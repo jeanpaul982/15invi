@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 Años - Angely Yasuri | Boarding Pass Lima, Perú</title>
+  
+  <meta name="description" content="Acompáñame a celebrar mis 15 Años en un vuelo inolvidable en Lima, Perú. 19 de Diciembre de 2026 - Angely Yasuri.">
+
+  <link rel="canonical" href="https://jeanpaul982.github.io/15invi/">
+  <meta name="theme-color" content="#4a0415">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mis 15 Años - Angely Yasuri">
+  <meta property="og:url" content="https://jeanpaul982.github.io/15invi/">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Mis 15 Años - Angely Yasuri ✈️🌹">
+  <meta property="og:description" content="Te invito a celebrar mis 15 Años en un vuelo inolvidable. 19 de Diciembre de 2026, 7:30 PM · Recepciones Carapongo, Lima, Perú.">
+  <meta property="og:image" content="https://jeanpaul982.github.io/15invi/assets/images/portada_compartir.jpg">
+  <meta property="og:image:secure_url" content="https://jeanpaul982.github.io/15invi/assets/images/portada_compartir.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Angely Yasuri - Invitación a sus 15 Años">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mis 15 Años - Angely Yasuri ✈️🌹">
+  <meta name="twitter:description" content="Te invito a celebrar mis 15 Años en un vuelo inolvidable. 19 de Diciembre de 2026, 7:30 PM · Recepciones Carapongo, Lima, Perú.">
+  <meta name="twitter:image" content="https://jeanpaul982.github.io/15invi/assets/images/portada_compartir.jpg">
+
+  <!-- Google Fonts de Ultra Lujo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Música principal de la invitación -->
+  <audio id="bgMusic" src="assets/audio/musica_invitacion.mp3" loop preload="auto"></audio>
+
+  <!-- Canvas para lluvia de pétalos de rosas color vino y destellos dorados -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Aviones decorativos cruzando suavemente el fondo de la página -->
+  <div class="ambient-flight-layer" aria-hidden="true">
+    <div class="ambient-plane plane-1">
+      <svg viewBox="0 0 120 50" width="120" height="50">
+        <path d="M5,35 Q45,5 85,25" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.45"/>
+        <path d="M95,22 L106,18 L103,26 L109,31 L97,29 L93,35 L92,27 L84,25 Z" fill="#7a1223" opacity="0.45"/>
+      </svg>
+    </div>
+    <div class="ambient-plane plane-2">
+      <svg viewBox="0 0 120 50" width="120" height="50">
+        <path d="M115,35 Q75,5 35,25" fill="none" stroke="#7a1223" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.35"/>
+        <path d="M25,22 L14,18 L17,26 L11,31 L23,29 L27,35 L28,27 L36,25 Z" fill="#d4af37" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ANIMACIÓN CINEMATOGRÁFICA DE DESPEGUE DE AVIÓN
+       ========================================================================== -->
+  <div class="takeoff-cinematic-screen" id="takeoffScreen">
+    
+    <!-- Cielo estrellado y nubes de fondo -->
+    <div class="sky-stars"></div>
+    <div class="cloud-layer layer-back"></div>
+    <div class="cloud-layer layer-front"></div>
+
+    <!-- Escena del avión y pista -->
+    <div class="flight-scene" id="flightScene">
+      
+      <!-- Pista de despegue con luces guía -->
+      <div class="runway-ground" id="runwayGround">
+        <div class="runway-lights left"></div>
+        <div class="runway-centerline"></div>
+        <div class="runway-lights right"></div>
+      </div>
+
+      <!-- El Avión principal en vuelo -->
+      <div class="cinematic-airplane" id="cinematicPlane">
+        <svg viewBox="0 0 160 160" class="airplane-svg">
+          <defs>
+            <linearGradient id="planeBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="70%" stop-color="#f5e6d3"/>
+              <stop offset="100%" stop-color="#d4af37"/>
+            </linearGradient>
+            <linearGradient id="planeWingWine" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9d2236"/>
+              <stop offset="60%" stop-color="#7a1223"/>
+              <stop offset="100%" stop-color="#460711"/>
+            </linearGradient>
+            <filter id="planeGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#d4af37" flood-opacity="0.5"/>
+            </filter>
+          </defs>
+
+          <!-- Alas laterales color vino con bordes dorados -->
+          <path d="M80,68 L150,98 L142,106 L80,88 L18,106 L10,98 Z" fill="url(#planeWingWine)" stroke="#d4af37" stroke-width="1.5"/>
+          
+          <!-- Estabilizadores traseros -->
+          <path d="M80,125 L115,142 L110,147 L80,138 L50,147 L45,142 Z" fill="url(#planeWingWine)" stroke="#d4af37" stroke-width="1"/>
+          <path d="M80,105 L80,145 L86,143 L84,108 Z" fill="#7a1223"/>
+
+          <!-- Fuselaje del avión -->
+          <path d="M80,12 C88,25 90,60 90,120 C90,135 86,145 80,145 C74,145 70,135 70,120 C70,60 72,25 80,12 Z" fill="url(#planeBodyGrad)" filter="url(#planeGlow)"/>
+
+          <!-- Cabina de cristal de vuelo -->
+          <path d="M76,32 C78,28 82,28 84,32 L86,40 L74,40 Z" fill="#3a050e" opacity="0.85"/>
+          
+          <!-- Ventanillas de pasajeros -->
+          <circle cx="75" cy="50" r="1.8" fill="#7a1223"/>
+          <circle cx="75" cy="58" r="1.8" fill="#7a1223"/>
+          <circle cx="75" cy="66" r="1.8" fill="#7a1223"/>
+          <circle cx="75" cy="74" r="1.8" fill="#7a1223"/>
+          <circle cx="75" cy="82" r="1.8" fill="#7a1223"/>
+
+          <circle cx="85" cy="50" r="1.8" fill="#7a1223"/>
+          <circle cx="85" cy="58" r="1.8" fill="#7a1223"/>
+          <circle cx="85" cy="66" r="1.8" fill="#7a1223"/>
+          <circle cx="85" cy="74" r="1.8" fill="#7a1223"/>
+          <circle cx="85" cy="82" r="1.8" fill="#7a1223"/>
+
+          <!-- Corona dorada sobre el avión -->
+          <path d="M77,88 L80,84 L83,88 L85,85 L85,90 L75,90 L75,85 Z" fill="#d4af37"/>
+
+          <!-- Luces de navegación -->
+          <circle cx="148" cy="100" r="3" fill="#2ecc71" class="plane-light-green"/>
+          <circle cx="12" cy="100" r="3" fill="#e74c3c" class="plane-light-red"/>
+        </svg>
+
+        <!-- Estela de vuelo con pétalos de rosa vino -->
+        <div class="petal-smoke-trail" id="smokeTrail">
+          <svg viewBox="0 0 300 200" class="trail-svg">
+            <defs>
+              <linearGradient id="winePetalGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#33020d"/>
+                <stop offset="55%" stop-color="#7a0724"/>
+                <stop offset="100%" stop-color="#c41642"/>
+              </linearGradient>
+            </defs>
+            <path d="M20,160 Q100,140 140,80 T260,20" fill="none" stroke="#f9e8a2" stroke-width="3" stroke-dasharray="6,6" opacity="0.85"/>
+            <!-- Pétalos realistas de rosa color vino y oro en la estela -->
+            <path d="M2,8 C10,4 12,-4 6,-9 C1,-12 -6,-11 -9,-5 C-11,1 -5,6 -1,8 Z" fill="url(#winePetalGrad)" stroke="#f38ba8" stroke-width="0.7" transform="translate(135, 85) rotate(-25)"/>
+            <path d="M1,7 C8,4 10,-3 5,-8 C1,-11 -5,-9 -8,-4 C-9,1 -4,5 -1,7 Z" fill="url(#winePetalGrad)" stroke="#fbe69e" stroke-width="0.6" transform="translate(105, 118) rotate(22)"/>
+            <path d="M1,6 C7,3 8,-3 4,-7 C1,-9 -4,-8 -7,-3 C-8,1 -3,4 -1,6 Z" fill="#d4af37" transform="translate(168, 56) rotate(-40)"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tarjeta de Despegue Central -->
+    <div class="welcome-flight-card" id="welcomeCard">
+      <div class="flight-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        Vuelo Especial AY-1519 • Lima, Perú
+      </div>
+
+      <div class="welcome-pretitle">BIENVENIDOS A MIS 15 AÑOS</div>
+      <h1 class="welcome-name">Angely Yasuri</h1>
+
+      <div class="welcome-date-pill">
+        📅 19 de Diciembre de 2026 • 7:30 PM
+      </div>
+
+      <button class="btn-start-flight" id="btnStartFlight">
+        <span>🛫 DESPEGAR VUELO</span>
+      </button>
+
+      <div class="sound-tip">
+        🔊 Toca para escuchar el despegue y abordar
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       BARRA SUPERIOR MINIMALISTA CON RUTA DE PROGRESO DE VUELO
+       ========================================================================== -->
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <span class="nav-crown">👑</span>
+      <span>Mis 15 Años • <strong>Angely Yasuri</strong> 🌹</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-music-btn" id="musicBtn" title="Música de fondo">
+        <span>🎵 Música</span>
+      </button>
+    </div>
+    <!-- Barra de progreso aérea que avanza al bajar por la página -->
+    <div class="flight-scroll-track">
+      <div class="flight-scroll-fill" id="flightScrollFill">
+        <span class="flight-scroll-plane">✈</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       CONTENIDO PRINCIPAL: ELEGANTE, COMPACTO Y ANIMADO
+       ========================================================================== -->
+  <main class="main-container">
+
+    <!-- SECCIÓN 1: PORTADA & HERO CON QUINCEAÑERA Y VESTIDO VINO -->
+    <section class="compact-hero reveal-on-scroll">
+      
+      <div class="hero-crown-icon">
+        <svg viewBox="0 0 100 50" fill="#d4af37">
+          <path d="M50,4 L62,24 L76,12 L72,40 L28,40 L24,12 L38,24 Z"/>
+          <circle cx="50" cy="3" r="3" fill="#fbe49c"/>
+          <circle cx="76" cy="11" r="2.5" fill="#fbe49c"/>
+          <circle cx="24" cy="11" r="2.5" fill="#fbe49c"/>
+          <rect x="25" y="42" width="50" height="3.5" rx="1.5" fill="#b38728"/>
+        </svg>
+      </div>
+
+      <h2 class="hero-celebration-title">Mis 15 Años</h2>
+      
+      <div class="hero-petal-divider">
+        <span></span>
+        <!-- Rosa color vino aterciopelada con hojas -->
+        <svg viewBox="0 0 36 36" width="28" height="28">
+          <defs>
+            <linearGradient id="heroRoseGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b0210"/>
+              <stop offset="60%" stop-color="#7c0625"/>
+              <stop offset="100%" stop-color="#c41642"/>
+            </linearGradient>
+          </defs>
+          <!-- Hojas verdes sutiles -->
+          <path d="M10,24 Q4,22 3,27 Q8,29 12,26 Z" fill="#2d6a3e"/>
+          <path d="M14,27 Q11,33 17,34 Q19,29 16,26 Z" fill="#3a804d"/>
+          <!-- Pétalos exteriores -->
+          <path d="M18,28 C11,28 6,21 8,13 C10,7 17,6 18,6 C19,6 26,7 28,13 C30,21 25,28 18,28 Z" fill="url(#heroRoseGrad)"/>
+          <!-- Pliegues y pétalos internos -->
+          <path d="M18,24 C13,24 10,18 12,13 C14,9 22,9 24,13 C26,18 23,24 18,24 Z" fill="#63041c" stroke="#d42452" stroke-width="0.6"/>
+          <path d="M18,20 C15,20 14,16 16,13 C18,11 21,12 21,15 C21,18 20,20 18,20 Z" fill="#380210" stroke="#e0315c" stroke-width="0.6"/>
+        </svg>
+        <span></span>
+      </div>
+
+      <h1 class="hero-quince-name">Angely Yasuri</h1>
+
+      <!-- Retrato Principal Real con Vestido Vino y Rosas -->
+      <div class="portrait-wrapper">
+        <div class="portrait-frame">
+          <img src="assets/images/quinceanera_principal.jpg" alt="Angely Yasuri - Quinceañera en vestido vino">
+        </div>
+
+        <!-- Sello Postal Oficial de Lima, Perú -->
+        <div class="lima-stamp-badge">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" stroke="#7a1223" stroke-width="2.5" stroke-dasharray="6,3"/>
+            <circle cx="50" cy="50" r="40" stroke="#7a1223" stroke-width="1.2"/>
+            <!-- Avión estilizado en el centro del sello -->
+            <path d="M50,30 L55,44 L72,52 L72,56 L55,52 L55,63 L61,68 L61,72 L50,69 L39,72 L39,68 L45,63 L45,52 L28,56 L28,52 L45,44 Z" fill="#7a1223"/>
+            <text x="50" y="18" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="bold" fill="#7a1223" text-anchor="middle">LIMA • PERÚ</text>
+            <text x="50" y="90" font-family="'Space Grotesk', sans-serif" font-size="7.5" font-weight="bold" fill="#7a1223" text-anchor="middle">VUELO XV • 2026</text>
+          </svg>
+        </div>
+      </div>
+
+      <p class="hero-quote-text">
+        “Hoy guardo en mis brazos la estrella divina que fue mi niñez y empezó mi adolescencia con muchas esperanzas y sueños. Por esta razón quiero que compartas conmigo este día tan especial.”
+      </p>
+
+      <!-- Cuenta regresiva compacta -->
+      <div class="compact-countdown">
+        <div class="countdown-unit">
+          <span class="count-num" id="days">00</span>
+          <span class="count-label">DÍAS</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="count-num" id="hours">00</span>
+          <span class="count-label">HORAS</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="count-num" id="minutes">00</span>
+          <span class="count-label">MIN</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="count-num" id="seconds">00</span>
+          <span class="count-label">SEG</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN 2: CARRUSEL DE FOTOS DE RECUERDO (3 FOTOS) -->
+    <section class="carousel-section reveal-on-scroll">
+      <div class="section-badge">BITÁCORA DE VUELO</div>
+      <h2 class="section-heading">Recuerdos de Mi Niñez</h2>
+
+      <div class="memories-carousel" id="memoriesCarousel">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack">
+            
+            <!-- Foto 1 -->
+            <div class="carousel-slide active">
+              <img src="assets/images/recuerdo1.jpg" alt="Angely Yasuri - Recuerdo 1">
+              <div class="slide-caption">
+                <span>✨ Mis primeros pasos llenos de dulzura y alegría</span>
+              </div>
+            </div>
+
+            <!-- Foto 2 -->
+            <div class="carousel-slide">
+              <img src="assets/images/recuerdo2.jpg" alt="Angely Yasuri - Recuerdo 2">
+              <div class="slide-caption">
+                <span>🌹 Creciendo con una gran sonrisa y hermosos sueños</span>
+              </div>
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="carousel-slide">
+              <img src="assets/images/recuerdo3.jpg" alt="Angely Yasuri - Recuerdo 3">
+              <div class="slide-caption">
+                <span>👑 ¡De pequeña princesa a celebrar mis 15 Años!</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Avión fugaz cruzando con estela dorada y pétalos de rosa al cambiar foto -->
+          <div class="carousel-plane-flyer" id="carouselPlane" aria-hidden="true">
+            <svg viewBox="0 0 110 50" width="96" height="44">
+              <path d="M2,27 Q25,22 52,25" fill="none" stroke="#fbe69e" stroke-width="2" stroke-dasharray="4,4" opacity="0.9"/>
+              <path d="M1,5 C6,2 7,-3 3,-6 C0,-8 -4,-7 -6,-3 C-7,1 -3,4 -1,5 Z" fill="#9d1136" stroke="#f38ba8" stroke-width="0.5" transform="translate(18, 22) rotate(25)"/>
+              <path d="M1,4 C5,2 6,-2 2,-5 C0,-6 -3,-5 -5,-2 C-6,1 -2,3 -1,4 Z" fill="#d4af37" transform="translate(36, 28) rotate(-15)"/>
+              <g transform="translate(55, 6)">
+                <path d="M4,18 L24,18 L18,4 L24,4 L36,18 L46,18 C49,18 51,19.5 51,21 C51,22.5 49,24 46,24 L36,24 L24,38 L18,38 L24,24 L9,24 L4,30 L0,30 L3,21 L0,12 L4,12 Z" fill="#ffffff" stroke="#7a1223" stroke-width="1.3"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Destello y estrella fugaz dorada al cambiar foto -->
+          <div class="shooting-star-streak" id="carouselStreak"></div>
+          <div class="carousel-flash-overlay" id="carouselFlash"></div>
+
+          <!-- Contador elegante -->
+          <div class="carousel-counter" id="carouselCounter">01 / 03</div>
+
+          <!-- Barra de progreso dorada -->
+          <div class="carousel-progress-bar">
+            <div class="carousel-progress-fill" id="carouselProgress"></div>
+          </div>
+
+          <!-- Botones de navegación del carrusel -->
+          <button class="carousel-btn prev" id="carouselPrev" aria-label="Foto anterior">‹</button>
+          <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente foto">›</button>
+        </div>
+
+        <!-- Puntos indicadores -->
+        <div class="carousel-dots" id="carouselDots">
+          <button class="dot active" data-index="0" aria-label="Foto 1"></button>
+          <button class="dot" data-index="1" aria-label="Foto 2"></button>
+          <button class="dot" data-index="2" aria-label="Foto 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: EL BOARDING PASS (PIEZA PRINCIPAL DE LA INVITACIÓN) -->
+    <section class="ticket-section reveal-on-scroll" id="ticketSection">
+      
+      <div class="section-badge">PASE DE ABORDAR OFICIAL</div>
+
+      <div class="ticket-card" id="boardingTicket">
+        
+        <!-- Franja izquierda de rosas -->
+        <div class="ticket-flower-bar">
+          <div class="flower-bg"></div>
+          <span class="flower-text">MIS QUINCE AÑOS</span>
+        </div>
+
+        <!-- Cuerpo del Pase -->
+        <div class="ticket-body">
+          
+          <div class="ticket-header-row">
+            <div class="ticket-stamp-circle">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" stroke="#7a1223" stroke-width="2" stroke-dasharray="4,2"/>
+                <circle cx="40" cy="40" r="30" stroke="#7a1223" stroke-width="1"/>
+                <path d="M40,22 L44,35 L58,42 L58,45 L44,42 L44,51 L49,55 L49,58 L40,56 L31,58 L31,55 L36,51 L36,42 L22,45 L22,42 L36,35 Z" fill="#7a1223"/>
+                <text x="40" y="15" font-size="7" font-weight="bold" fill="#7a1223" text-anchor="middle">LIMA • PERÚ</text>
+                <text x="40" y="69" font-size="6" font-weight="bold" fill="#7a1223" text-anchor="middle">VUELO XV</text>
+              </svg>
+            </div>
+
+            <div class="ticket-flag-banner">
+              <span>BOARDING PASS</span>
+              <span class="banner-plane">✈</span>
+            </div>
+          </div>
+
+          <h2 class="ticket-name-title">Angely Yasuri</h2>
+          
+          <div class="ticket-gratitude-motto">
+            “Gracias por embarcarte a este vuelo y ser parte de mi historia”
+          </div>
+
+          <!-- Mis Padres y Padrinos -->
+          <div class="ticket-honors-block">
+            <div class="honor-column">
+              <span class="honor-title-label">MIS PADRES:</span>
+              <p class="honor-person">Sócrates Sinche Mendoza</p>
+              <p class="honor-person">Delia Pariona Mendoza</p>
+            </div>
+            <div class="honor-column">
+              <span class="honor-title-label">MIS PADRINOS:</span>
+              <p class="honor-person">Gregorio Manturano Ll.</p>
+              <p class="honor-person">Marisol Jimenez</p>
+            </div>
+          </div>
+
+          <!-- Destino / Recepción -->
+          <div class="ticket-venue-box">
+            <div class="venue-title">RECEPCIONES Carapongo</div>
+            <div class="venue-address">Calle Piura M.z L Lt. 1 Campo Sol — Lima</div>
+            <div class="venue-ref">Ref. Frente Al Paradero Cabana</div>
+          </div>
+
+          <!-- Pie del boleto con códigos de barra y legal -->
+          <div class="ticket-foot-row">
+            <div class="barcode-svg-box">
+              <svg width="150" height="28" viewBox="0 0 150 28">
+                <rect x="0" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="4" y="0" width="4" height="28" fill="#1a0206"/>
+                <rect x="10" y="0" width="1" height="28" fill="#1a0206"/>
+                <rect x="13" y="0" width="3" height="28" fill="#1a0206"/>
+                <rect x="18" y="0" width="5" height="28" fill="#1a0206"/>
+                <rect x="25" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="30" y="0" width="3" height="28" fill="#1a0206"/>
+                <rect x="36" y="0" width="1" height="28" fill="#1a0206"/>
+                <rect x="40" y="0" width="4" height="28" fill="#1a0206"/>
+                <rect x="47" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="52" y="0" width="5" height="28" fill="#1a0206"/>
+                <rect x="60" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="65" y="0" width="4" height="28" fill="#1a0206"/>
+                <rect x="72" y="0" width="1" height="28" fill="#1a0206"/>
+                <rect x="76" y="0" width="3" height="28" fill="#1a0206"/>
+                <rect x="82" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="87" y="0" width="4" height="28" fill="#1a0206"/>
+                <rect x="94" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="99" y="0" width="5" height="28" fill="#1a0206"/>
+                <rect x="107" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="112" y="0" width="4" height="28" fill="#1a0206"/>
+                <rect x="119" y="0" width="1" height="28" fill="#1a0206"/>
+                <rect x="123" y="0" width="3" height="28" fill="#1a0206"/>
+                <rect x="129" y="0" width="5" height="28" fill="#1a0206"/>
+                <rect x="137" y="0" width="2" height="28" fill="#1a0206"/>
+                <rect x="142" y="0" width="3" height="28" fill="#1a0206"/>
+                <rect x="147" y="0" width="3" height="28" fill="#1a0206"/>
+              </svg>
+            </div>
+            <div class="foot-reservation-note">
+              La factura de este vuelo está reservado únicamente a aquellas personas que deseamos nos acompañen en este nuevo viaje.
+            </div>
+            <div class="foot-badge-tag">
+              BOLETO DE ACCESO<br>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Código de barras vertical divisorio -->
+        <div class="ticket-vertical-barcode"></div>
+
+        <!-- Línea troquelada con perforación -->
+        <div class="ticket-stub-perforation">
+          <div class="perforation-notch top"></div>
+          <div class="perforation-notch bottom"></div>
+        </div>
+
+        <!-- Talón Derecho (Stub) -->
+        <div class="ticket-stub-body">
+          <div class="stub-pass-tag">BOARDING PASS</div>
+          <div class="stub-lima-tag"></div>
+
+          <div class="stub-crown-svg">
+            <svg viewBox="0 0 50 28" width="42" height="24" fill="#d4af37">
+              <path d="M25,2 L32,15 L40,6 L38,24 L12,24 L10,6 L18,15 Z"/>
+            </svg>
+          </div>
+
+          <div class="stub-quince-name">Angely Yasuri</div>
+
+          <!-- Fecha Gigante con Sello Lima, Perú de Fondo -->
+          <div class="stub-big-date-container">
+            <div class="stub-bg-stamp">
+              <svg viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="45" stroke="#7a1223" stroke-width="2" stroke-dasharray="4,3"/>
+                <path d="M50,25 L55,42 L74,50 L74,55 L55,51 L55,65 L62,71 L62,75 L50,72 L38,75 L38,71 L45,65 L45,51 L26,55 L26,50 L45,42 Z" fill="#7a1223"/>
+              </svg>
+            </div>
+            <div class="stub-number-19">19</div>
+          </div>
+
+          <div class="stub-month-tag">DICIEMBRE 2026</div>
+          <div class="stub-hour-tag">7:30 HORAS</div>
+          <div class="stub-class-tag">1ERA. CLASE</div>
+
+          <div class="stub-dress-code">Vestimenta: Elegante</div>
+
+          <div class="stub-dress-icons">
+            <div class="icon-square" title="Elegante">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#7a1223">
+                <path d="M12 2l4 7-4 3-4-3 4-7zm-4.5 7L3 11v9h6v-6l-1.5-5zm9 0l4.5 2v9h-6v-6l1.5-5zM12 13l2 2-2 7-2-7 2-2z"/>
+              </svg>
+            </div>
+            <div class="icon-square" title="Vestido de Gala">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#7a1223">
+                <path d="M12 2a2 2 0 0 0-2 2c0 .74.4 1.39 1 1.73V7l-3 4 2 11h8l2-11-3-4V5.73A2 2 0 0 0 12 2z"/>
+              </svg>
+            </div>
+            <div class="icon-square" title="Lluvia de Sobres / Detalle">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#7a1223">
+                <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1h-2v-1c0-.55.45-1 1-1zM9 4c.55 0 1 .45 1 1v1H8c-.55 0-1-.45-1-1s.45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76V14h2V8.76L15.38 12 17 10.83 14.92 8H20v6z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTONES DE ACCIÓN RÁPIDA -->
+      <div class="action-buttons-group">
+
+        <button class="action-btn share-btn" id="btnShareInvitation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+          </svg>
+          <span>Compartir Invitación</span>
+        </button>
+
+        <a href="https://maps.google.com/?q=Calle+Piura+Mz+L+Lt+1+Campo+Sol+Carapongo+Lima+Peru" target="_blank" class="action-btn gold-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          <span>Cómo Llegar</span>
+        </a>
+
+        <a href="https://api.whatsapp.com/send?phone=51996624012&text=¡Hola%20Angely%20Yasuri!%20✈️🌹%20Confirmo%20con%20mucha%20alegría%20mi%20asistencia%20a%20tu%20vuelo%20de%2015%20Años%20este%2019%20de%20Diciembre%20en%20Recepciones%20Carapongo,%20Lima,%20Perú." target="_blank" class="action-btn whatsapp-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.24c-.24.68-1.39 1.28-1.92 1.36-.51.08-1.16.12-3.34-.78-2.61-1.08-4.31-3.7-4.44-3.87-.13-.18-1.05-1.4-1.05-2.67 0-1.27.67-1.89.9-2.15.24-.26.52-.32.69-.32.18 0 .36 0 .52.01.17.01.4.06.6.53.22.52.74 1.8.8 1.93.06.13.1.28.02.44-.08.17-.13.27-.25.41-.13.14-.27.31-.38.42-.13.13-.26.27-.11.53.15.26.68 1.12 1.45 1.81 1 .89 1.84 1.17 2.1 1.3.26.13.41.11.56-.06.15-.17.65-.76.82-1.02.17-.26.35-.22.58-.13.24.08 1.5.71 1.76.84.26.13.43.2.49.31.06.11.06.65-.18 1.33z"/>
+          </svg>
+          <span>Confirmar por WhatsApp</span>
+        </a>
+
+        <button class="action-btn wine-btn" id="btnPrintTicket">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+          </svg>
+          <span>Guardar / Imprimir Pase</span>
+        </button>
+
+      </div>
+
+      <!-- Nota sutil de dress code & sobre -->
+      <div class="ticket-reminder-pill">
+        <span>✨ <strong>Vestimenta:</strong> Elegante (El color vino está reservado para la Quinceañera) • ✉️ <strong>Lluvia de Sobres</strong></span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER ELEGANTE Y COMPACTO
+       ========================================================================== -->
+  <footer class="compact-footer reveal-on-scroll">
+    <div class="footer-sign">Angely Yasuri</div>
+    <p>¡Gracias por ser parte de mi historia y abordar conmigo hacia este gran sueño! ✈️🌹</p>
+    <div class="footer-sub">Vuelo AY-1519 • 19 de Diciembre de 2026 •</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
